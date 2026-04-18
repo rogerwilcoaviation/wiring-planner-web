@@ -1,0 +1,290 @@
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; color: #333; background: #f5f5f5; }
+
+/* === Toolbar === */
+#toolbar {
+    display: flex; align-items: center; height: 40px; padding: 0 8px;
+    background: #2c2c2c; color: #ddd; gap: 4px; user-select: none;
+}
+.toolbar-group { display: flex; gap: 2px; }
+.toolbar-separator { width: 1px; height: 24px; background: #555; margin: 0 6px; }
+.tool-btn {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 32px; height: 28px; padding: 0 8px;
+    background: transparent; border: 1px solid transparent; border-radius: 4px;
+    color: #ccc; cursor: pointer; font-size: 12px;
+}
+.tool-btn:hover { background: #444; border-color: #555; color: #fff; }
+.tool-btn.active { background: #0066cc; border-color: #0077ee; color: #fff; }
+.toolbar-right { margin-left: auto; display: flex; gap: 12px; font-size: 12px; color: #999; }
+
+/* === Main Container === */
+#main-container { display: flex; height: calc(100vh - 40px); }
+
+/* === Sidebar === */
+#sidebar {
+    width: 250px; min-width: 180px; max-width: 400px;
+    background: #fafafa; border-right: 1px solid #ddd;
+    display: flex; flex-direction: column; user-select: none;
+}
+#palette-header { padding: 10px; border-bottom: 1px solid #eee; }
+#palette-header h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+#palette-search {
+    width: 100%; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px;
+    font-size: 12px; outline: none;
+}
+#palette-search:focus { border-color: #0066cc; }
+#palette-list { flex: 1; overflow-y: auto; padding: 6px; }
+
+.palette-item {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+    border-radius: 4px; cursor: grab; border: 1px solid transparent;
+    transition: background 0.1s;
+}
+.palette-item:hover { background: #e8f0fe; border-color: #c4d8f0; }
+.palette-item:active { cursor: grabbing; }
+.palette-item .thumb {
+    width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    background: #fff; border: 1px solid #eee; border-radius: 3px; flex-shrink: 0;
+}
+.palette-item .thumb svg { max-width: 40px; max-height: 40px; }
+.palette-item .info { font-size: 12px; line-height: 1.3; }
+.palette-item .info .name { font-weight: 600; }
+.palette-item .info .pins { color: #888; font-size: 11px; }
+
+/* === Sidebar Resize Handle === */
+#sidebar-resize {
+    width: 4px; cursor: col-resize; background: transparent;
+}
+#sidebar-resize:hover { background: #0066cc; }
+
+/* === Canvas Area === */
+#canvas-container { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* === Diagram Tabs === */
+#diagram-tabs {
+    display: flex; align-items: center; height: 30px; padding: 0 4px;
+    background: #e8e8e8; border-bottom: 1px solid #ccc; gap: 2px; user-select: none;
+}
+.tab {
+    padding: 4px 12px; font-size: 12px; border-radius: 4px 4px 0 0;
+    background: #ddd; border: 1px solid #ccc; border-bottom: none;
+    cursor: pointer; white-space: nowrap;
+}
+.tab.active { background: #fff; border-bottom: 1px solid #fff; margin-bottom: -1px; }
+.tab:hover:not(.active) { background: #d0d0d0; }
+#btn-add-tab {
+    width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid transparent; border-radius: 4px;
+    cursor: pointer; font-size: 16px; color: #666;
+}
+#btn-add-tab:hover { background: #ccc; }
+
+/* === Canvas Wrapper === */
+#canvas-wrapper { flex: 1; position: relative; overflow: hidden; background: #fff; }
+#diagram-canvas { width: 100%; height: 100%; display: block; }
+
+/* === Component on Canvas === */
+.component-group { cursor: move; }
+.component-group.selected .selection-outline {
+    stroke: #0066cc; stroke-width: 1.5; stroke-dasharray: 4 2; fill: none;
+}
+.component-group .selection-outline { stroke: none; fill: none; }
+
+/* === Attach Points === */
+.attach-point {
+    fill: #0066cc; fill-opacity: 0; stroke: #0066cc; stroke-opacity: 0;
+    stroke-width: 1; r: 4; cursor: crosshair;
+    transition: fill-opacity 0.15s, stroke-opacity 0.15s, r 0.15s;
+}
+.component-group:hover .attach-point,
+.component-group.selected .attach-point {
+    fill-opacity: 0.3; stroke-opacity: 0.8;
+}
+.attach-point:hover { fill-opacity: 0.8 !important; stroke-opacity: 1 !important; }
+.attach-point.connected { fill: #00aa44; stroke: #00aa44; fill-opacity: 0.5; stroke-opacity: 1; }
+
+/* === Attach Point Labels === */
+.attach-label {
+    font-size: 9px; fill: #666; pointer-events: none; opacity: 0;
+    transition: opacity 0.15s;
+}
+.component-group:hover .attach-label,
+.component-group.selected .attach-label { opacity: 1; }
+
+/* === Wires === */
+.wire { stroke: #333; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire-hit { stroke: transparent; stroke-width: 10; fill: none; cursor: pointer; pointer-events: stroke; }
+.wire.selected { stroke: #0066cc; stroke-width: 2; }
+.wire-preview { stroke: #0066cc; stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; pointer-events: none; }
+
+/* === Component Label Text === */
+.component-label {
+    font-size: 11px; font-weight: 600; fill: #333; text-anchor: middle;
+    pointer-events: none;
+}
+
+/* === Drag Ghost === */
+#drag-ghost {
+    position: fixed; pointer-events: none; opacity: 0.7; z-index: 1000;
+}
+
+/* === Context Menu === */
+.context-menu {
+    position: fixed; background: #fff; border: 1px solid #ccc; border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 4px 0; z-index: 2000;
+    min-width: 160px;
+}
+.context-menu-item {
+    padding: 6px 16px; cursor: pointer; font-size: 12px;
+    display: flex; justify-content: space-between;
+}
+.context-menu-item:hover { background: #e8f0fe; }
+.context-menu-item .shortcut { color: #999; margin-left: 20px; }
+.context-menu-separator { height: 1px; background: #eee; margin: 4px 0; }
+
+/* === Tooltip === */
+.tooltip {
+    position: fixed; background: #333; color: #fff; padding: 3px 8px;
+    border-radius: 4px; font-size: 11px; pointer-events: none; z-index: 3000;
+    white-space: nowrap;
+}
+
+/* === Selection Marquee === */
+.selection-marquee {
+    fill: rgba(0, 102, 204, 0.1); stroke: #0066cc;
+    stroke-width: 1; stroke-dasharray: 4 2; pointer-events: none;
+}
+
+/* === Modal === */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 5000;
+    display: flex; align-items: center; justify-content: center;
+}
+.modal-content {
+    background: #fff; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    width: 800px; max-width: 90vw; max-height: 85vh;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid #eee; flex-shrink: 0;
+}
+.modal-header h2 { font-size: 16px; font-weight: 600; }
+.modal-close {
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    background: none; border: none; font-size: 20px; cursor: pointer; color: #666;
+    border-radius: 4px;
+}
+.modal-close:hover { background: #eee; color: #333; }
+.modal-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+/* === Config Tabs === */
+.config-tabs {
+    display: flex; gap: 2px; padding: 8px 16px 0; border-bottom: 1px solid #eee;
+    flex-shrink: 0; overflow-x: auto;
+}
+.config-tab {
+    padding: 6px 14px; font-size: 12px; cursor: pointer;
+    border: 1px solid transparent; border-bottom: none;
+    border-radius: 4px 4px 0 0; background: #f5f5f5; color: #666;
+    white-space: nowrap; transition: background 0.15s;
+}
+.config-tab:hover { background: #e8e8e8; }
+.config-tab.active { background: #fff; color: #333; font-weight: 600; border-color: #ddd; margin-bottom: -1px; }
+
+/* === Config Content === */
+.config-content {
+    flex: 1; overflow: auto; margin: 0; padding: 16px 20px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 12px; line-height: 1.6; color: #333;
+    background: #fafafa; white-space: pre-wrap; word-break: break-all;
+    tab-size: 4;
+}
+.config-description {
+    padding: 10px 20px; background: #f0f7ff; border-bottom: 1px solid #dce8f5;
+    font-size: 12px; color: #336; flex-shrink: 0;
+}
+
+/* === Properties Panel === */
+#properties-panel {
+    width: 260px; min-width: 200px; border-left: 1px solid #ddd;
+    background: #fafafa; display: flex; flex-direction: column; user-select: none;
+}
+.props-section {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; color: #0066cc;
+    padding: 10px 0 4px; border-bottom: 1px solid #eee; margin-bottom: 4px; letter-spacing: 0.5px;
+}
+.props-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 0; font-size: 12px; gap: 6px;
+}
+.props-label { color: #666; flex-shrink: 0; width: 80px; font-size: 11px; }
+.props-value { color: #333; text-align: right; flex: 1; font-size: 11px; word-break: break-all; }
+.props-input {
+    flex: 1; padding: 2px 6px; border: 1px solid #ddd; border-radius: 3px;
+    font-size: 11px; text-align: right; outline: none; min-width: 0;
+}
+.props-input:focus { border-color: #0066cc; }
+.props-color { width: 32px; height: 24px; border: 1px solid #ddd; border-radius: 3px; cursor: pointer; padding: 0; }
+.props-add-btn {
+    display: block; width: 100%; padding: 6px; margin-top: 8px;
+    background: #f0f0f0; border: 1px dashed #ccc; border-radius: 4px;
+    cursor: pointer; font-size: 11px; color: #666; text-align: center;
+}
+.props-add-btn:hover { background: #e8f0fe; border-color: #0066cc; color: #0066cc; }
+.props-empty { color: #999; font-size: 12px; text-align: center; padding: 20px; }
+
+/* === Drawing Objects === */
+.drawing-object { cursor: move; }
+.drawing-object.selected { filter: drop-shadow(0 0 3px #0066cc); }
+.drawing-text { cursor: text; }
+
+/* === Data Table === */
+.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.data-table th { background: #f5f5f5; padding: 6px 10px; text-align: left; border-bottom: 2px solid #ddd; font-weight: 600; position: sticky; top: 0; }
+.data-table td { padding: 5px 10px; border-bottom: 1px solid #eee; }
+.data-table tr:hover td { background: #f8f8ff; }
+
+/* === Export Buttons === */
+.export-btn {
+    display: block; width: 100%; padding: 14px 20px; text-align: left;
+    background: #fff; border: 1px solid #ddd; border-radius: 6px;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.export-btn:hover { border-color: #0066cc; background: #f0f7ff; }
+.export-btn strong { font-size: 14px; }
+.export-btn small { color: #888; }
+
+/* === Project Explorer === */
+.tree-node {
+    padding: 4px 8px; cursor: pointer; border-radius: 3px; font-size: 12px;
+    display: flex; align-items: center; gap: 4px;
+}
+.tree-node:hover { background: #e8f0fe; }
+.tree-node.active { background: #d0e4ff; font-weight: 600; }
+.tree-children { padding-left: 16px; }
+.tree-add { padding: 6px 8px; color: #0066cc; cursor: pointer; font-size: 12px; }
+.tree-add:hover { text-decoration: underline; }
+
+/* === Context Menu Danger === */
+.context-menu-item.danger { color: #dc3545; }
+.context-menu-item.danger:hover { background: #fee; }
+
+/* === Print Styles === */
+@media print {
+    #toolbar, #sidebar, #sidebar-resize, #diagram-tabs, #properties-panel,
+    .modal-overlay, #drag-ghost, .context-menu { display: none !important; }
+    #canvas-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+    #canvas-wrapper { width: 100%; height: 100%; }
+    body { overflow: visible; }
+}
+body.printing #toolbar, body.printing #sidebar, body.printing #sidebar-resize,
+body.printing #diagram-tabs, body.printing #properties-panel { display: none !important; }
+body.printing #canvas-container { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
+
+/* === Disabled button === */
+.tool-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.tool-btn:disabled:hover { background: transparent; border-color: transparent; }
